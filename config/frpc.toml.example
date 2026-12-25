@@ -1,0 +1,17 @@
+# RouteBridge — пример конфигурации frpc (промежуточный слой до сервера-ретранслятора).
+# Установщики (install.sh / install.ps1) создают такой файл автоматически.
+serverAddr = "64.90.17.27"
+serverPort = 7000
+loginFailExit = false
+
+auth.method = "token"
+auth.token = "ВСТАВЬТЕ_ТОКЕН"
+
+transport.tls.enable = true
+
+[[proxies]]
+name = "eboot-mysql"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 3306
+remotePort = 23306
